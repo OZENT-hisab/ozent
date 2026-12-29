@@ -872,14 +872,14 @@ auth.languageCode="bn";
 const DATA="hisab-v1",NOTES="ozent-notes-v1",BASE="ozent-base",OWNER="ozent-owner",OK="ozent-ok";
 const LISTS=["items","rules","accts","debts","cats","stop","notes"];
 const ls=localStorage,$=id=>document.getElementById(id);
-let user=null,isAdmin=false,profile=null,unsubs=[],unlocked=false,syncing=null,again=false,timer=0,registering=false;
+let lastCount=0,user=null,isAdmin=false,profile=null,unsubs=[],unlocked=false,syncing=null,again=false,timer=0,registering=false;
 
 /* ---------- data: read, merge, write ---------- */
 const parse=s=>{try{return JSON.parse(s)}catch(e){return null}};
 function readLocal(){const d=parse(ls.getItem(DATA))||{};d.notes=parse(ls.getItem(NOTES))||[];return d}
 function writeLocal(d){const{notes,...rest}=d;ls.setItem(DATA,JSON.stringify(rest));ls.setItem(NOTES,JSON.stringify(notes||[]))}
 const canon=v=>Array.isArray(v)?"["+v.map(canon).join()+"]":v&&typeof v=="object"?"{"+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+":"+canon(v[k])).join()+"}":JSON.stringify(v??null);
-const keyOf=(n,x)=>n=="stop"?x.tk+"|"+x.from:x.id;
+const keyOf=(n,x)=>n=="stop"?x.tk+"|"+x.from:x.id!=null?x.id:n=="cats"?[x.book,x.type,x.name].join("|"):canon(x);
 const sameData=(a,b)=>!!a&&!!b&&[...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>LISTS.includes(k)?canon([...(a[k]||[])].map(canon).sort())==canon([...(b[k]||[])].map(canon).sort()):canon(a[k])==canon(b[k]));
 /* three-way merge: keeps changes made on this phone AND changes made on other phones */
 function merge(base,mine,theirs){
@@ -919,17 +919,18 @@ if(busy()){status("নতুন তথ্য এসেছে…");later(4000);re
 writeLocal(final);ls.setItem(BASE,JSON.stringify(merged));location.reload();return false}
 ls.setItem(BASE,JSON.stringify(merged));
 if(!sameData(final,merged)){later(800);return false}
-return true}
+lastCount=(merged.items||[]).length;return true}
 function sync(){
 if(!unlocked||!user)return Promise.resolve(false);
 if(syncing){again=true;return syncing}
 status("সংরক্ষণ হচ্ছে…");
-syncing=doSync().then(ok=>{if(ok)status("✓ অনলাইনে সংরক্ষিত");return ok}).catch(e=>{console.warn(e);status(navigator.onLine?"⚠ সংরক্ষণ হয়নি, আবার চেষ্টা হবে":"⚠ ইন্টারনেট নেই, ফোনে রাখা আছে");later(20000);return false}).finally(()=>{syncing=null;if(again){again=false;later(300)}});
+syncing=doSync().then(ok=>{if(ok)status("✓ অনলাইনে সংরক্ষিত · "+new Date().toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"})+" · "+lastCount.toLocaleString("bn-BD")+"টি এন্ট্রি");return ok}).catch(e=>{console.warn(e);status(navigator.onLine?"⚠ সংরক্ষণ হয়নি, আবার চেষ্টা হবে":"⚠ ইন্টারনেট নেই, ফোনে রাখা আছে");later(20000);return false}).finally(()=>{syncing=null;if(again){again=false;later(300)}});
 return syncing}
 const unsaved=()=>{const b=parse(ls.getItem(BASE));return !b||!sameData(readLocal(),b)};
-window.ozentChanged=()=>{if(unlocked){status("সংরক্ষণ হচ্ছে…");later(1500)}};
+window.ozentChanged=()=>{if(unlocked){status("সংরক্ষণ হচ্ছে…");later(500)}};
 addEventListener("online",()=>sync());
 document.addEventListener("visibilitychange",()=>{if(unlocked)sync()});
+addEventListener("pagehide",()=>{if(unlocked)sync()});
 addEventListener("storage",e=>{if(e.key==OWNER||e.key==OK)location.reload()});
 
 /* ---------- one phone, several accounts ---------- */
@@ -961,14 +962,14 @@ el.className=pl.className="full";
 screen(form("লগ ইন",[el,pl],async()=>{await signInWithEmailAndPassword(auth,email.value.trim(),pass.value)},"লগ ইন"),
 btn("নতুন অ্যাকাউন্ট খুলুন",signupScreen),
 btn("পাসওয়ার্ড ভুলে গেছি",async()=>{if(!email.value.trim())return say("আগে উপরে ইমেইল লিখুন।",true);try{await sendPasswordResetEmail(auth,email.value.trim());say("ইমেইলে পাসওয়ার্ড বদলানোর লিঙ্ক পাঠানো হয়েছে। Spam ফোল্ডারও দেখুন।")}catch(e){say(errText(e),true)}}))}
-const nameFields=()=>{const[nl,name]=field("নাম",{required:true,maxLength:80,autocomplete:"name"}),[ml,phone]=field("ফোন নম্বর",{type:"tel",required:true,pattern:"(\\+?88)?01[0-9]{9}",placeholder:"01XXXXXXXXX",autocomplete:"tel"});nl.className=ml.className="full";return{nl,ml,name,phone}};
-const saveProfile=(u,name,phone)=>setDoc(doc(db,"users",u.uid),{name:name.trim(),phone:phone.trim(),email:u.email,approved:false,createdAt:serverTimestamp()});
+const nameFields=()=>{const[nl,name]=field("নাম",{required:true,maxLength:80,autocomplete:"name"});nl.className="full";return{nl,name}};
+const saveProfile=(u,name)=>setDoc(doc(db,"users",u.uid),{name:name.trim(),phone:"",email:u.email,approved:false,createdAt:serverTimestamp()});
 function signupScreen(){
-const{nl,ml,name,phone}=nameFields(),[el,email]=field("ইমেইল (জিমেইল)",{type:"email",required:true,autocomplete:"email"}),[pl,pass]=field("পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)",{type:"password",required:true,minLength:8,autocomplete:"new-password"});
+const{nl,name}=nameFields(),[el,email]=field("ইমেইল (জিমেইল)",{type:"email",required:true,autocomplete:"email"}),[pl,pass]=field("পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)",{type:"password",required:true,minLength:8,autocomplete:"new-password"});
 el.className=pl.className="full";
-screen(form("রেজিস্ট্রেশন",[nl,ml,el,pl],async()=>{registering=true;try{
+screen(form("রেজিস্ট্রেশন",[nl,el,pl],async()=>{registering=true;try{
 const{user:u}=await createUserWithEmailAndPassword(auth,email.value.trim(),pass.value);
-await saveProfile(u,name.value,phone.value);await sendEmailVerification(u)}finally{registering=false;if(auth.currentUser)start(auth.currentUser)}},"রেজিস্টার করুন"),
+await saveProfile(u,name.value);await sendEmailVerification(u)}finally{registering=false;if(auth.currentUser)start(auth.currentUser)}},"রেজিস্টার করুন"),
 btn("আগের অ্যাকাউন্টে লগ ইন",loginScreen))}
 function verifyScreen(){
 screen(h("section",{className:"card"},h("h2",{textContent:"ইমেইল যাচাই করুন"}),h("div",{textContent:user.email+" ঠিকানায় একটি লিঙ্ক পাঠানো হয়েছে। লিঙ্কে চাপ দিয়ে ফিরে আসুন। Spam ফোল্ডারও দেখুন।"}),
@@ -976,8 +977,8 @@ btn("আমি যাচাই করেছি",async()=>{try{await user.reload(
 btn("লিঙ্ক আবার পাঠান",async()=>{try{await sendEmailVerification(user);say("আবার পাঠানো হয়েছে।")}catch(e){say(errText(e),true)}}),
 btn("লগ আউট",logout)))}
 function profileScreen(){
-const{nl,ml,name,phone}=nameFields();
-screen(form("আপনার তথ্য দিন",[nl,ml],async()=>{await saveProfile(user,name.value,phone.value);start(user)},"জমা দিন"),btn("লগ আউট",logout))}
+const{nl,name}=nameFields();
+screen(form("আপনার তথ্য দিন",[nl],async()=>{await saveProfile(user,name.value);start(user)},"জমা দিন"),btn("লগ আউট",logout))}
 function waitScreen(){screen(h("section",{className:"card"},h("h2",{textContent:"অনুমতির অপেক্ষায়"}),h("div",{textContent:"অ্যাডমিন অনুমতি দিলে অ্যাপ নিজে থেকেই খুলবে।"}),btn("লগ আউট",logout)))}
 
 /* ---------- account panel and admin ---------- */
@@ -989,7 +990,7 @@ $("ozPanel").replaceChildren(box);$("ozPanel").hidden=false;
 if(isAdmin){const list=h("section",{className:"card"},h("h2",{textContent:"ইউজার অনুমতি"}),h("div",{className:"mute",textContent:"লোড হচ্ছে…"}));box.append(list);await fillUsers(list)}}
 async function fillUsers(list){
 try{const snap=await getDocs(collection(db,"users"));const rows=snap.docs.filter(d=>d.id!=user.uid).map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.approved-b.approved||String(a.name).localeCompare(String(b.name)));
-list.replaceChildren(h("h2",{textContent:"ইউজার অনুমতি ("+rows.length+")"}),...(rows.length?rows.map(u=>h("div",{className:"ozUser"},h("b",{textContent:u.name}),h("div",{className:"mute",textContent:u.phone+" · "+u.email}),h("div",{className:u.approved?"in":"out",textContent:u.approved?"অনুমতি আছে":"অনুমতি নেই"}),
+list.replaceChildren(h("h2",{textContent:"ইউজার অনুমতি ("+rows.length+")"}),...(rows.length?rows.map(u=>h("div",{className:"ozUser"},h("b",{textContent:u.name}),h("div",{className:"mute",textContent:(u.phone?u.phone+" · ":"")+u.email}),h("div",{className:u.approved?"in":"out",textContent:u.approved?"অনুমতি আছে":"অনুমতি নেই"}),
 btn(u.approved?"অ্যাক্সেস বাতিল করুন":"অনুমতি দিন",async()=>{if(u.approved&&!confirm(u.name+" এর অ্যাক্সেস বাতিল করবেন?"))return;try{await updateDoc(doc(db,"users",u.id),{approved:!u.approved});await fillUsers(list)}catch(e){alert(errText(e))}},u.approved?"":"primary"))):[h("div",{className:"mute",textContent:"এখনো কেউ রেজিস্টার করেনি।"})]))}
 catch(e){list.append(h("div",{className:"out",textContent:errText(e)}))}}
 
@@ -1004,11 +1005,17 @@ await signOut(auth);location.reload()}
 
 /* ---------- start ---------- */
 function stop(){unsubs.forEach(f=>f());unsubs=[]}
+const reveal=()=>{document.documentElement.classList.remove("oz-locked");$("ozGate").hidden=true};
 function unlock(){
 if(unlocked)return;
-unlocked=true;document.documentElement.classList.remove("oz-locked");$("ozGate").hidden=true;
+const fresh=!ls.getItem(BASE);
+unlocked=true;
+if(fresh)$("ozBox").replaceChildren(h("h1",{textContent:"OZENT"}),h("div",{textContent:"ক্লাউড থেকে আপনার তথ্য আনা হচ্ছে…"}),h("div",{id:"ozMsg",role:"status"}));
+else reveal();
 unsubs.push(onSnapshot(doc(db,"data",user.uid),s=>{if(!s.metadata.hasPendingWrites&&!s.metadata.fromCache)later(500)},e=>console.warn(e)));
-sync()}
+const p=sync();
+if(fresh){p.then(ok=>{if(ok)reveal()});
+setTimeout(()=>{if(!$("ozGate").hidden&&unlocked)$("ozBox").replaceChildren(h("h1",{textContent:"OZENT"}),h("div",{className:"out",textContent:"ক্লাউড থেকে তথ্য আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"}),btn("আবার চেষ্টা করুন",()=>sync().then(ok=>{if(ok)reveal()}),"primary"),btn("লগ আউট",logout))},15000)}}
 function lockOut(){
 ls.removeItem(OK);stop();clearTimeout(timer);closePanel();
 if(ls.getItem(OWNER)==user.uid&&ls.getItem(BASE)&&!unsaved()){[DATA,NOTES,BASE].forEach(k=>ls.removeItem(k));location.reload();return}
