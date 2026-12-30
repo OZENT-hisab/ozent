@@ -1,4 +1,4 @@
-<!doctype html><html class="oz-locked"><head><meta charset=utf8><meta name="color-scheme" content="light"><meta name="theme-color" content="#f3f6f5"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.fbarw{display:flex;flex-direction:column;gap:8px}
+<!doctype html><html class="oz-locked"><head><meta charset=utf8><meta name="color-scheme" content="only light"><meta name="theme-color" content="#f3f6f5"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:only light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.fbarw{display:flex;flex-direction:column;gap:8px}
 .fbar{display:flex;gap:6px}.fbar button{flex:1 1 0;font-weight:600;padding:4px 6px;font-size:.85rem}
 li.hb{flex-wrap:wrap}li.hb>.fbarw{flex:1 1 100%}
 .fbar .fdelb{background:var(--out);border-color:var(--out);color:#fff}
@@ -13,7 +13,7 @@ li.hb{flex-wrap:wrap}li.hb>.fbarw{flex:1 1 100%}
 /* Layout: one narrow phone column, ledger rows, two books switched at top */
 :root{--bg:#f3f6f5;--card:#fff;--fg:#14231f;--mute:#3f524c;--line:#d5dfdb;--accent:#0b6e5a;--on:#fff;--in:#157347;--out:#b3362c;--hol:#d62839;
 --font:"Hind Siliguri","Noto Sans Bengali","Kalpurush","Siyam Rupali",system-ui,sans-serif}
-:root{color-scheme:light}
+:root{color-scheme:only light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:500 11.9px/1.6 var(--font);-webkit-font-smoothing:antialiased;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -150,7 +150,7 @@ html{font-size:11.2px}
 .tile.ck.ck-f .ai,.tile.ck.ck-f .ao,#catBadge.ck-f .ai,#catBadge.ck-f .ao,#rlist li .ai,#rlist li .ao{color:#fff!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><meta name="application-name" content="OZENT"><meta name="apple-mobile-web-app-title" content="OZENT"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="darkreader-lock">
 <style>
 html.oz-locked main{display:none!important}
 #ozGate,#ozPanel{position:fixed;inset:0;z-index:9000;overflow:auto;background:var(--bg);padding:24px 16px}
@@ -158,13 +158,15 @@ html.oz-locked main{display:none!important}
 .ozBox{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .ozBox h1{text-align:center}
 .ozUser{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.danger{color:var(--out);border-color:var(--out)}
+.ozNote{font-size:12px;line-height:1.55;color:var(--mute)}.ozNote p{margin:0 0 8px}.ozNote p:last-child{margin:0}
 #ozBar{display:flex;justify-content:space-between;align-items:center;gap:8px}
 </style>
 
-<div id="ozGate"><div class="ozBox" id="ozBox"><h1>OZENT</h1><div id="ozWait">লোড হচ্ছে…</div></div></div>
+<div id="ozGate"><div class="ozBox" id="ozBox"><h1>OZENT</h1><div id="ozWait">Loading…</div></div></div>
 <div id="ozPanel" hidden></div>
 <main>
-<div id="ozBar"><span class="mute" id="ozStatus" role="status"></span><button type="button" id="ozAccount">অ্যাকাউন্ট</button></div>
+<div id="ozBar"><span class="mute" id="ozStatus" role="status"></span><button type="button" id="ozAccount">Account</button></div>
 <header><h1>OZENT</h1><div class="head"><button id="lang"></button><button type="button" class="icon" id="homeBtn" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button><button type="button" class="icon" id="dots" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div id="menu" hidden><button type="button" id="goHome"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span data-t="homePage"></span></button></div></div></header>
 <div class="tabs" id="books"><button class="tab" id="tp" data-t="personal"></button><button class="tab" id="tb" data-t="business"></button></div>
 <div class="row" id="mrow"><button id="prev" aria-label="previous month">‹</button><h2 id="month"></h2><button id="next" aria-label="next month">›</button></div>
@@ -863,11 +865,11 @@ addEventListener("beforeprint",hide);addEventListener("afterprint",show);
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,onSnapshot,runTransaction,serverTimestamp,query,limit} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,onSnapshot,runTransaction,serverTimestamp,query,limit,writeBatch} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyDu2XnGa58D2co4eY1rleaE6nHuXUrH5RM",authDomain:"ozent-5e876.firebaseapp.com",projectId:"ozent-5e876",storageBucket:"ozent-5e876.firebasestorage.app",messagingSenderId:"755309253978",appId:"1:755309253978:web:cb8024ef85eb7bc048cf63"});
 const auth=getAuth(app),db=getFirestore(app);
-auth.languageCode="bn";
+auth.languageCode="en";
 
 const DATA="hisab-v1",NOTES="ozent-notes-v1",BASE="ozent-base",OWNER="ozent-owner",OK="ozent-ok";
 const LISTS=["items","rules","accts","debts","cats","stop","notes"];
@@ -915,7 +917,7 @@ tx.set(metaRef(),{n:parts.length,at:serverTimestamp()})}});
 if(!user||user.uid!=uid||ls.getItem(OWNER)!=uid)return false;
 const now=readLocal(),final=merge(sent,now,merged);
 if(!sameData(final,now)){
-if(busy()){status("নতুন তথ্য এসেছে…");later(4000);return false}
+if(busy()){status("New data arrived…");later(4000);return false}
 writeLocal(final);ls.setItem(BASE,JSON.stringify(merged));location.reload();return false}
 ls.setItem(BASE,JSON.stringify(merged));
 if(!sameData(final,merged)){later(800);return false}
@@ -923,11 +925,11 @@ lastCount=(merged.items||[]).length;return true}
 function sync(){
 if(!unlocked||!user)return Promise.resolve(false);
 if(syncing){again=true;return syncing}
-status("সংরক্ষণ হচ্ছে…");
-syncing=doSync().then(ok=>{if(ok)status("✓ অনলাইনে সংরক্ষিত · "+new Date().toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"})+" · "+lastCount.toLocaleString("bn-BD")+"টি এন্ট্রি");return ok}).catch(e=>{console.warn(e);status(navigator.onLine?"⚠ সংরক্ষণ হয়নি, আবার চেষ্টা হবে":"⚠ ইন্টারনেট নেই, ফোনে রাখা আছে");later(20000);return false}).finally(()=>{syncing=null;if(again){again=false;later(300)}});
+status("Saving…");
+syncing=doSync().then(ok=>{if(ok)status("✓ Saved online · "+new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"})+" · "+lastCount+(lastCount==1?" entry":" entries"));return ok}).catch(e=>{console.warn(e);status(navigator.onLine?"⚠ Not saved yet, will retry":"⚠ Offline, kept on this phone");later(20000);return false}).finally(()=>{syncing=null;if(again){again=false;later(300)}});
 return syncing}
 const unsaved=()=>{const b=parse(ls.getItem(BASE));return !b||!sameData(readLocal(),b)};
-window.ozentChanged=()=>{if(unlocked){status("সংরক্ষণ হচ্ছে…");later(500)}};
+window.ozentChanged=()=>{if(unlocked){status("Saving…");later(500)}};
 addEventListener("online",()=>sync());
 document.addEventListener("visibilitychange",()=>{if(unlocked)sync()});
 addEventListener("pagehide",()=>{if(unlocked)sync()});
@@ -948,56 +950,68 @@ location.reload();return false}
 function h(tag,props,...kids){const e=document.createElement(tag);Object.assign(e,props||{});e.append(...kids.filter(Boolean));return e}
 const field=(label,props)=>{const i=h("input",props);return[h("label",{},label,i),i]};
 const btn=(text,fn,cls)=>h("button",{type:"button",textContent:text,className:cls||"",onclick:fn});
+const notice=()=>h("section",{className:"card ozNote"},
+h("p",{},h("b",{textContent:"Use at your own risk. "}),"OZENT is provided \"as is\" for keeping personal records. Please keep your password private and take regular backups. The provider and developer are not responsible for any loss, hacking, unauthorized access or data issue arising from your use of this app."),
+h("p",{lang:"bn"},h("b",{textContent:"নিজ দায়িত্বে ব্যবহার করুন। "}),"OZENT ব্যক্তিগত হিসাব রাখার জন্য \"যেমন আছে তেমন\" অবস্থায় দেওয়া। পাসওয়ার্ড গোপন রাখুন এবং নিয়মিত ব্যাকআপ নিন। অ্যাপ ব্যবহারের কারণে কোনো ক্ষতি, হ্যাকিং, অননুমোদিত প্রবেশ বা তথ্য-সমস্যার জন্য অ্যাপ প্রদানকারী ও নির্মাতা দায়ী নন।"));
+let installEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e});
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const tell=m=>$("ozMsg")?say(m):alert(m);
+const installBtn=()=>standalone?null:btn("Install app on this phone",async()=>{if(installEv){installEv.prompt();await installEv.userChoice.catch(()=>{});installEv=null}else tell("Open the browser menu (⋮) and tap Install app (or Add to Home screen).")});
 const say=(t,bad)=>{const m=$("ozMsg");if(m){m.textContent=t;m.className=bad?"out":"mute"}};
 function screen(...kids){unlocked=false;document.documentElement.classList.add("oz-locked");$("ozGate").hidden=false;$("ozBox").replaceChildren(h("h1",{textContent:"OZENT"}),...kids,h("div",{id:"ozMsg",role:"status"}))}
-const ERR={"auth/email-already-in-use":"এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগ ইন করুন।","auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড ভুল।","auth/invalid-email":"ইমেইল ঠিকভাবে লিখুন।","auth/weak-password":"পাসওয়ার্ড আরও বড় দিন।","auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে করুন।","auth/network-request-failed":"ইন্টারনেট সংযোগ দেখুন।"};
-const errText=e=>ERR[e.code]||("সমস্যা হয়েছে: "+(e.code||e.message));
+const ERR={"auth/email-already-in-use":"An account with this email already exists. Please log in.","auth/invalid-credential":"Wrong email or password.","auth/invalid-email":"Please enter a valid email.","auth/weak-password":"Please use a longer password.","auth/too-many-requests":"Too many attempts. Please try again later.","auth/network-request-failed":"Check your internet connection."};
+const errText=e=>ERR[e.code]||("Something went wrong: "+(e.code||e.message));
 function form(title,kids,submit,label){const b=h("button",{className:"primary full",textContent:label});const f=h("form",{},...kids,b);
-f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;say("অপেক্ষা করুন…");try{await submit()}catch(e){console.warn(e);say(errText(e),true)}b.disabled=false};
+f.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;say("Please wait…");try{await submit()}catch(e){console.warn(e);say(errText(e),true)}b.disabled=false};
 return h("section",{className:"card"},h("h2",{textContent:title}),f)}
 
 function loginScreen(){
-const[el,email]=field("ইমেইল",{type:"email",required:true,autocomplete:"email",className:"full"}),[pl,pass]=field("পাসওয়ার্ড",{type:"password",required:true,autocomplete:"current-password"});
+const[el,email]=field("Email",{type:"email",required:true,autocomplete:"email",className:"full"}),[pl,pass]=field("Password",{type:"password",required:true,autocomplete:"current-password"});
 el.className=pl.className="full";
-screen(form("লগ ইন",[el,pl],async()=>{await signInWithEmailAndPassword(auth,email.value.trim(),pass.value)},"লগ ইন"),
-btn("নতুন অ্যাকাউন্ট খুলুন",signupScreen),
-btn("পাসওয়ার্ড ভুলে গেছি",async()=>{if(!email.value.trim())return say("আগে উপরে ইমেইল লিখুন।",true);try{await sendPasswordResetEmail(auth,email.value.trim());say("ইমেইলে পাসওয়ার্ড বদলানোর লিঙ্ক পাঠানো হয়েছে। Spam ফোল্ডারও দেখুন।")}catch(e){say(errText(e),true)}}))}
-const nameFields=()=>{const[nl,name]=field("নাম",{required:true,maxLength:80,autocomplete:"name"});nl.className="full";return{nl,name}};
+screen(form("Log in",[el,pl],async()=>{await signInWithEmailAndPassword(auth,email.value.trim(),pass.value)},"Log in"),
+btn("Create new account",signupScreen),installBtn(),
+btn("Forgot password",async()=>{if(!email.value.trim())return say("Enter your email above first.",true);try{await sendPasswordResetEmail(auth,email.value.trim());say("A password reset link was sent to your email. Check Spam too.")}catch(e){say(errText(e),true)}}),notice())}
+const nameFields=()=>{const[nl,name]=field("Name",{required:true,maxLength:80,autocomplete:"name"});nl.className="full";return{nl,name}};
 const saveProfile=(u,name)=>setDoc(doc(db,"users",u.uid),{name:name.trim(),phone:"",email:u.email,approved:false,createdAt:serverTimestamp()});
 function signupScreen(){
-const{nl,name}=nameFields(),[el,email]=field("ইমেইল (জিমেইল)",{type:"email",required:true,autocomplete:"email"}),[pl,pass]=field("পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)",{type:"password",required:true,minLength:8,autocomplete:"new-password"});
+const{nl,name}=nameFields(),[el,email]=field("Email (Gmail)",{type:"email",required:true,autocomplete:"email"}),[pl,pass]=field("Password (at least 8 characters)",{type:"password",required:true,minLength:8,autocomplete:"new-password"});
 el.className=pl.className="full";
-screen(form("রেজিস্ট্রেশন",[nl,el,pl],async()=>{registering=true;try{
+screen(form("Register",[nl,el,pl],async()=>{registering=true;try{
 const{user:u}=await createUserWithEmailAndPassword(auth,email.value.trim(),pass.value);
-await saveProfile(u,name.value);await sendEmailVerification(u)}finally{registering=false;if(auth.currentUser)start(auth.currentUser)}},"রেজিস্টার করুন"),
-btn("আগের অ্যাকাউন্টে লগ ইন",loginScreen))}
+await saveProfile(u,name.value);await sendEmailVerification(u)}finally{registering=false;if(auth.currentUser)start(auth.currentUser)}},"Register"),
+btn("Log in to existing account",loginScreen),notice())}
 function verifyScreen(){
-screen(h("section",{className:"card"},h("h2",{textContent:"ইমেইল যাচাই করুন"}),h("div",{textContent:user.email+" ঠিকানায় একটি লিঙ্ক পাঠানো হয়েছে। লিঙ্কে চাপ দিয়ে ফিরে আসুন। Spam ফোল্ডারও দেখুন।"}),
-btn("আমি যাচাই করেছি",async()=>{try{await user.reload();if(!user.emailVerified)return say("এখনো যাচাই হয়নি।",true);await user.getIdToken(true);start(auth.currentUser)}catch(e){say(errText(e),true)}},"primary"),
-btn("লিঙ্ক আবার পাঠান",async()=>{try{await sendEmailVerification(user);say("আবার পাঠানো হয়েছে।")}catch(e){say(errText(e),true)}}),
-btn("লগ আউট",logout)))}
+screen(h("section",{className:"card"},h("h2",{textContent:"Verify your email"}),h("div",{textContent:"We sent a link to "+user.email+". Tap the link, then come back here. Check your Spam folder too."}),
+btn("I have verified",async()=>{try{await user.reload();if(!user.emailVerified)return say("Not verified yet.",true);await user.getIdToken(true);start(auth.currentUser)}catch(e){say(errText(e),true)}},"primary"),
+btn("Resend link",async()=>{try{await sendEmailVerification(user);say("Sent again.")}catch(e){say(errText(e),true)}}),
+btn("Log out",logout)))}
 function profileScreen(){
 const{nl,name}=nameFields();
-screen(form("আপনার তথ্য দিন",[nl],async()=>{await saveProfile(user,name.value);start(user)},"জমা দিন"),btn("লগ আউট",logout))}
-function waitScreen(){screen(h("section",{className:"card"},h("h2",{textContent:"অনুমতির অপেক্ষায়"}),h("div",{textContent:"অ্যাডমিন অনুমতি দিলে অ্যাপ নিজে থেকেই খুলবে।"}),btn("লগ আউট",logout)))}
+screen(form("Enter your details",[nl],async()=>{await saveProfile(user,name.value);start(user)},"Submit"),btn("Log out",logout))}
+function waitScreen(){screen(h("section",{className:"card"},h("h2",{textContent:"Waiting for approval"}),h("div",{textContent:"The app will open automatically once the admin approves you."}),btn("Log out",logout)))}
 
 /* ---------- account panel and admin ---------- */
 function closePanel(){$("ozPanel").hidden=true}
 async function openPanel(){
-const box=h("div",{className:"ozBox"},btn("✕ বন্ধ করুন",closePanel),
-h("section",{className:"card"},h("h2",{textContent:profile?.name||"অ্যাকাউন্ট"}),h("div",{className:"mute",textContent:user.email}),btn("এখনই সংরক্ষণ করুন",()=>sync()),btn("লগ আউট",logout,"primary")));
+const box=h("div",{className:"ozBox"},btn("✕ Close",closePanel),
+h("section",{className:"card"},h("h2",{textContent:profile?.name||"Account"}),h("div",{className:"mute",textContent:user.email}),btn("Save now",()=>sync()),installBtn(),btn("Log out",logout,"primary")));
 $("ozPanel").replaceChildren(box);$("ozPanel").hidden=false;
-if(isAdmin){const list=h("section",{className:"card"},h("h2",{textContent:"ইউজার অনুমতি"}),h("div",{className:"mute",textContent:"লোড হচ্ছে…"}));box.append(list);await fillUsers(list)}}
+if(isAdmin){const list=h("section",{className:"card"},h("h2",{textContent:"User access"}),h("div",{className:"mute",textContent:"Loading…"}));box.append(list);await fillUsers(list)}}
+async function deleteUser(id){
+const b=writeBatch(db);
+b.delete(doc(db,"users",id));b.delete(doc(db,"data",id));
+for(let i=0;i<100;i++)b.delete(doc(db,"data",id,"chunks",String(i)));
+await b.commit()}
 async function fillUsers(list){
 try{const snap=await getDocs(collection(db,"users"));const rows=snap.docs.filter(d=>d.id!=user.uid).map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.approved-b.approved||String(a.name).localeCompare(String(b.name)));
-list.replaceChildren(h("h2",{textContent:"ইউজার অনুমতি ("+rows.length+")"}),...(rows.length?rows.map(u=>h("div",{className:"ozUser"},h("b",{textContent:u.name}),h("div",{className:"mute",textContent:(u.phone?u.phone+" · ":"")+u.email}),h("div",{className:u.approved?"in":"out",textContent:u.approved?"অনুমতি আছে":"অনুমতি নেই"}),
-btn(u.approved?"অ্যাক্সেস বাতিল করুন":"অনুমতি দিন",async()=>{if(u.approved&&!confirm(u.name+" এর অ্যাক্সেস বাতিল করবেন?"))return;try{await updateDoc(doc(db,"users",u.id),{approved:!u.approved});await fillUsers(list)}catch(e){alert(errText(e))}},u.approved?"":"primary"))):[h("div",{className:"mute",textContent:"এখনো কেউ রেজিস্টার করেনি।"})]))}
+list.replaceChildren(h("h2",{textContent:"User access ("+rows.length+")"}),...(rows.length?rows.map(u=>h("div",{className:"ozUser"},h("b",{textContent:u.name}),h("div",{className:"mute",textContent:(u.phone?u.phone+" · ":"")+u.email}),h("div",{className:u.approved?"in":"out",textContent:u.approved?"Approved":"Not approved"}),
+btn(u.approved?"Revoke access":"Approve",async()=>{if(u.approved&&!confirm("Revoke access for "+u.name+"?"))return;try{await updateDoc(doc(db,"users",u.id),{approved:!u.approved});await fillUsers(list)}catch(e){alert(errText(e))}},u.approved?"":"primary"),btn("Delete user and data",async()=>{if(!confirm("Delete "+u.name+"?\n\nThis removes their access and PERMANENTLY deletes all their data. This cannot be undone."))return;try{await deleteUser(u.id);await fillUsers(list)}catch(e){alert(errText(e))}},"danger"))):[h("div",{className:"mute",textContent:"No one has registered yet."})]))}
 catch(e){list.append(h("div",{className:"out",textContent:errText(e)}))}}
 
 async function logout(){
 closePanel();
 if(unlocked){clearTimeout(timer);if(syncing)await syncing;await Promise.race([sync(),new Promise(r=>setTimeout(r,10000))]);
-if(unsaved()&&!confirm("কিছু তথ্য এখনো অনলাইনে সংরক্ষণ হয়নি। লগ আউট করলে সেগুলো মুছে যাবে। তবুও লগ আউট করবেন?"))return}
+if(unsaved()&&!confirm("Some data is not saved online yet. Logging out will erase it from this phone. Log out anyway?"))return}
 const mine=user&&ls.getItem(OWNER)==user.uid,wasOpen=unlocked;
 unlocked=false;clearTimeout(timer);stop();
 if(mine&&(wasOpen||!ls.getItem(BASE)||!unsaved()))clearLocal();else ls.removeItem(OK);
@@ -1010,12 +1024,12 @@ function unlock(){
 if(unlocked)return;
 const fresh=!ls.getItem(BASE);
 unlocked=true;
-if(fresh)$("ozBox").replaceChildren(h("h1",{textContent:"OZENT"}),h("div",{textContent:"ক্লাউড থেকে আপনার তথ্য আনা হচ্ছে…"}),h("div",{id:"ozMsg",role:"status"}));
+if(fresh)$("ozBox").replaceChildren(h("h1",{textContent:"OZENT"}),h("div",{textContent:"Loading your data from the cloud…"}),h("div",{id:"ozMsg",role:"status"}));
 else reveal();
 unsubs.push(onSnapshot(doc(db,"data",user.uid),s=>{if(!s.metadata.hasPendingWrites&&!s.metadata.fromCache)later(500)},e=>console.warn(e)));
 const p=sync();
 if(fresh){p.then(ok=>{if(ok)reveal()});
-setTimeout(()=>{if(!$("ozGate").hidden&&unlocked)$("ozBox").replaceChildren(h("h1",{textContent:"OZENT"}),h("div",{className:"out",textContent:"ক্লাউড থেকে তথ্য আনা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"}),btn("আবার চেষ্টা করুন",()=>sync().then(ok=>{if(ok)reveal()}),"primary"),btn("লগ আউট",logout))},15000)}}
+setTimeout(()=>{if(!$("ozGate").hidden&&unlocked)$("ozBox").replaceChildren(h("h1",{textContent:"OZENT"}),h("div",{className:"out",textContent:"Could not load your data. Check your internet and try again."}),btn("Try again",()=>sync().then(ok=>{if(ok)reveal()}),"primary"),btn("Log out",logout))},15000)}}
 function lockOut(){
 ls.removeItem(OK);stop();clearTimeout(timer);closePanel();
 if(ls.getItem(OWNER)==user.uid&&ls.getItem(BASE)&&!unsaved()){[DATA,NOTES,BASE].forEach(k=>ls.removeItem(k));location.reload();return}
@@ -1026,25 +1040,29 @@ if(!u){unlocked=false;loginScreen();return}
 if(!u.emailVerified)return verifyScreen();
 if(!claimPhone(u.uid))return;
 if(ls.getItem(OK)==u.uid)unlock();
-else screen(h("div",{textContent:"লোড হচ্ছে…"}));
+else screen(h("div",{textContent:"Loading…"}));
 try{await getDocs(query(collection(db,"users"),limit(1)));isAdmin=true}catch(e){isAdmin=false}
 if(user!==u)return;
 watchProfile()}
+async function removed(){
+unlocked=false;stop();clearTimeout(timer);clearLocal();
+try{await signOut(auth)}catch(e){}
+alert("Your account was removed by the admin.");location.reload()}
 function watchProfile(){
 const u=user;
 unsubs.push(onSnapshot(doc(db,"users",u.uid),{includeMetadataChanges:true},s=>{
 if(user!==u||s.metadata.fromCache)return;
-if(!s.exists()){if(!isAdmin)return profileScreen();setDoc(doc(db,"users",u.uid),{name:"Admin",phone:"",email:u.email,approved:false,createdAt:serverTimestamp()}).catch(e=>console.warn(e))}
+if(!s.exists()){if(!isAdmin){if(unlocked||ls.getItem(OK)==u.uid)return removed();return profileScreen()}setDoc(doc(db,"users",u.uid),{name:"Admin",phone:"",email:u.email,approved:false,createdAt:serverTimestamp()}).catch(e=>console.warn(e))}
 profile=s.data()||null;
 if(isAdmin||profile?.approved){ls.setItem(OK,u.uid);unlock()}
 else if(unlocked||ls.getItem(OK)==u.uid)lockOut();
 else waitScreen()},
-e=>{console.warn(e);if(!unlocked)screen(h("div",{className:"out",textContent:"সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখে আবার খুলুন।"}),btn("লগ আউট",logout))}))}
+e=>{console.warn(e);if(!unlocked)screen(h("div",{className:"out",textContent:"Could not reach the server. Check your internet and reopen the app."}),btn("Log out",logout))}))}
 
 $("ozAccount").onclick=openPanel;
 window.ozentReady=true;
 onAuthStateChanged(auth,u=>{if(!registering)start(u)});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(e=>console.warn(e));
 </script>
-<script>setTimeout(()=>{const w=document.getElementById("ozWait");if(w&&!window.ozentReady)w.textContent="লোড হচ্ছে না। ইন্টারনেট চালু করে আবার খুলুন।"},8000)</script>
+<script>setTimeout(()=>{const w=document.getElementById("ozWait");if(w&&!window.ozentReady)w.textContent="Could not load. Turn on the internet and reopen the app."},8000)</script>
 </body></html>
